@@ -9,7 +9,6 @@ import {
 } from '@shared/ui';
 import { useProducts } from '@shared/hooks';
 import { Link } from 'react-router-dom';
-import './main.css';
 
 export const MainPage: React.FC = () => {
   const { products, loading, error, total } = useProducts({
