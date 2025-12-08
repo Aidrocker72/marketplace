@@ -1,0 +1,65 @@
+.mp-container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+.mp-container--disable-gutters {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.mp-container--max-width-xs {
+  max-width: 360px;
+}
+
+.mp-container--max-width-sm {
+  max-width: 600px;
+}
+
+.mp-container--max-width-md {
+  max-width: 960px;
+}
+
+.mp-container--max-width-lg {
+  max-width: 1280px;
+}
+
+.mp-container--max-width-xl {
+  max-width: 1920px;
+}
+
+.mp-container--fixed.mp-container--max-width-xs {
+  max-width: 360px;
+}
+
+.mp-container--fixed.mp-container--max-width-sm {
+  max-width: 600px;
+}
+
+.mp-container--fixed.mp-container--max-width-md {
+  max-width: 960px;
+}
+
+.mp-container--fixed.mp-container--max-width-lg {
+ max-width: 1280px;
+}
+
+.mp-container--fixed.mp-container--max-width-xl {
+ max-width: 1920px;
+}
+
+@media (min-width: 600px) {
+  .mp-container {
+    padding-left: 16px;
+    padding-right: 16px;
+ }
+}
+
+@media (min-width: 1280px) {
+  .mp-container {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}

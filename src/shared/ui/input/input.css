@@ -1,0 +1,87 @@
+.mp-input__wrapper {
+  display: block;
+  margin-bottom: 16px;
+ font-family: inherit;
+}
+
+.mp-input__wrapper--full-width {
+  width: 100%;
+}
+
+.mp-input__wrapper--error {
+  color: #dc3545;
+}
+
+.mp-input__label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.mp-input__container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.mp-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  font-size: 16px;
+  font-family: inherit;
+  transition: border-color 0.2s ease;
+  background-color: white;
+  color: #212529;
+}
+
+.mp-input:focus {
+  outline: none;
+  border-color: #007bff;
+ box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.mp-input:disabled {
+  background-color: #e9ecef;
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.mp-input--with-adornments {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.mp-input__adornment {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  color: #6c757d;
+}
+
+.mp-input__adornment--start {
+  border-right: 1px solid #ced4da;
+  border-top-left-radius: 4px;
+  border-bottom-left-radius: 4px;
+}
+
+.mp-input__adornment--end {
+  border-left: 1px solid #ced4da;
+  border-top-right-radius: 4px;
+  border-bottom-right-radius: 4px;
+}
+
+.mp-input__error {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #dc3545;
+}
+
+.mp-input__helper {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #6c757d;
+}

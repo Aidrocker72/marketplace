@@ -1,0 +1,79 @@
+.mp-card {
+  border-radius: 8px;
+  background: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: box-shadow 0.2s ease;
+  font-family: inherit;
+}
+
+.mp-card--outlined {
+  border: 1px solid #dee2e6;
+  box-shadow: none;
+}
+
+.mp-card--filled {
+  background-color: #f8f9fa;
+}
+
+.mp-card--clickable {
+  cursor: pointer;
+}
+
+.mp-card--clickable:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.mp-card__header {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.mp-card__header__avatar {
+  margin-right: 12px;
+}
+
+.mp-card__header__content {
+  flex: 1;
+}
+
+.mp-card__header__title {
+  margin: 0 0 4px 0;
+  font-size: 18px;
+ font-weight: 500;
+  color: #212529;
+}
+
+.mp-card__header__subtitle {
+  margin: 0;
+ font-size: 14px;
+ color: #6c757d;
+}
+
+.mp-card__header__action {
+  margin-left: auto;
+}
+
+.mp-card__media {
+  width: 100%;
+  overflow: hidden;
+}
+
+.mp-card__media__image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.mp-card__content {
+  padding: 16px;
+}
+
+.mp-card__actions {
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  border-top: 1px solid #dee2e6;
+}
