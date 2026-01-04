@@ -1,6 +1,13 @@
 import React, { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
-import { Container, Card, CardContent, CardMedia, Button, Loader } from '@shared/ui';
+import {
+  Container,
+  Card,
+  CardContent,
+  CardMedia,
+  Button,
+  Loader,
+} from '@shared/ui';
 import { useProducts } from '@shared/hooks';
 import { useCart } from '@shared/hooks';
 import { useFavorites } from '@shared/hooks';
@@ -8,10 +15,10 @@ import './product.css';
 
 export const ProductPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
- const { products, loading, error, refetch } = useProducts();
-  const { addItem } = useCart();
+  const { products, loading, error, refetch } = useProducts();
+  const { addItem, isInCart, getItemQuantity } = useCart();
   const { toggleFavorite, isFavorite } = useFavorites();
-  
+
   const product = products.find(p => p.id === id);
 
   useEffect(() => {
@@ -33,9 +40,7 @@ export const ProductPage: React.FC = () => {
   if (error && !product) {
     return (
       <Container>
-        <div className="product-page__error">
-          Ошибка: {error}
-        </div>
+        <div className="product-page__error">Ошибка: {error}</div>
       </Container>
     );
   }
@@ -43,9 +48,7 @@ export const ProductPage: React.FC = () => {
   if (!product) {
     return (
       <Container>
-        <div className="product-page__not-found">
-          Товар не найден
-        </div>
+        <div className="product-page__not-found">Товар не найден</div>
       </Container>
     );
   }
@@ -56,7 +59,7 @@ export const ProductPage: React.FC = () => {
 
   const handleToggleFavorite = () => {
     toggleFavorite(product);
- };
+  };
 
   return (
     <Container>
@@ -69,42 +72,41 @@ export const ProductPage: React.FC = () => {
               className="product-page__main-image"
             />
           </Card>
-          {/* Дополнительные изображения можно добавить сюда */}
         </div>
-        
+
         <div className="product-page__info">
           <h1 className="product-page__title">{product.title}</h1>
-          
+
           <div className="product-page__rating">
             Рейтинг: {product.rating?.rate} ({product.rating?.count} отзывов)
           </div>
-          
+
           <div className="product-page__price">${product.price}</div>
-          
-          <div className="product-page__description">
-            {product.description}
-          </div>
-          
+
+          <div className="product-page__description">{product.description}</div>
+
           <div className="product-page__actions">
-            <Button 
-              variant="primary" 
+            <Button
+              variant={isInCart(product.id) ? 'success' : 'primary'}
               size="large"
               onClick={handleAddToCart}
               className="product-page__add-to-cart"
             >
-              Добавить в корзину
+              {isInCart(product.id)
+                ? `В корзине (${getItemQuantity(product.id)})`
+                : 'Добавить в корзину'}
             </Button>
-            
-            <Button 
-              variant={isFavorite(product.id) ? "danger" : "secondary"} 
+
+            <Button
+              variant={isFavorite(product.id) ? 'danger' : 'secondary'}
               size="large"
               onClick={handleToggleFavorite}
               className="product-page__favorite"
             >
-              {isFavorite(product.id) ? "Убрать избранного" : "В избранное"}
+              {isFavorite(product.id) ? 'Убрать избранного' : 'В избранное'}
             </Button>
           </div>
-          
+
           <div className="product-page__details">
             <div className="product-page__detail-item">
               <strong>Категория:</strong> {product.category}

@@ -1,13 +1,28 @@
-// Общие типы и интерфейсы для сервисов
+// Общие типы и интерфейсы для приложения
 
-import { IProduct, ICategory, IReview, IFilterOptions, ICartItem } from '@types';
+import {
+  IProduct,
+  ICategory,
+  IUser,
+  IReview,
+  IFilterOptions,
+  ICartItem,
+} from '@types';
 
 // Интерфейсы для сервисов
 export interface IProductService {
-  getAllProducts(options?: IFilterOptions): Promise<{ products: IProduct[]; total: number }>;
+  getAllProducts(
+    options?: IFilterOptions
+  ): Promise<{ products: IProduct[]; total: number }>;
   getProductById(id: string): Promise<IProduct>;
-  getProductsByCategory(categoryId: string, options?: IFilterOptions): Promise<{ products: IProduct[]; total: number }>;
-  searchProducts(query: string, options?: IFilterOptions): Promise<{ products: IProduct[]; total: number }>;
+  getProductsByCategory(
+    categoryId: string,
+    options?: IFilterOptions
+  ): Promise<{ products: IProduct[]; total: number }>;
+  searchProducts(
+    query: string,
+    options?: IFilterOptions
+  ): Promise<{ products: IProduct[]; total: number }>;
 }
 
 export interface ICategoryService {
@@ -22,7 +37,7 @@ export interface ICartService {
   updateQuantity(productId: string, quantity: number): void;
   clearCart(): void;
   getTotalItems(): number;
- getTotalPrice(): number;
+  getTotalPrice(): number;
 }
 
 export interface IFavoriteService {
@@ -50,7 +65,83 @@ export interface IHttpClient {
 export interface IAppConfig {
   apiUrl: string;
   defaultPageSize: number;
+  useMockData?: boolean;
 }
 
-// Экспортируем ICartItem для использования в других местах
-export type { ICartItem };
+// Типы для фильтров
+// IFilterOptions уже определен в @types
+
+// Типы для пагинации
+export interface IPagination {
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+}
+
+// Типы для ответов API
+export interface IApiResponse<T> {
+  data: T;
+  pagination?: IPagination;
+  success: boolean;
+  message?: string;
+}
+
+// Типы для состояния корзины
+export interface ICartState {
+  items: ICartItem[];
+  totalItems: number;
+  totalPrice: number;
+  addItem: (product: IProduct, quantity?: number) => void;
+  removeItem: (productId: string) => void;
+  updateQuantity: (productId: string, quantity: number) => void;
+  clearCart: () => void;
+  getTotalItems: () => number;
+  getTotalPrice: () => number;
+}
+
+// Типы для состояния избранного
+export interface IFavoritesState {
+  favoriteIds: string[];
+  toggleFavorite: (productId: string) => void;
+  addFavorite: (productId: string) => void;
+  removeFavorite: (productId: string) => void;
+  isFavorite: (productId: string) => boolean;
+  getFavorites: () => string[];
+}
+
+// Типы для хуков
+export interface IUseProductsReturn {
+  products: IProduct[];
+  loading: boolean;
+  error: string | null;
+  total: number;
+  page: number;
+  limit: number;
+  filters: IFilterOptions;
+  fetchProducts: (options?: IFilterOptions) => Promise<void>;
+  updateFilters: (newFilters: IFilterOptions) => void;
+  updatePage: (newPage: number) => void;
+  refetch: () => Promise<void>;
+}
+
+export interface IUseCartReturn {
+  items: ICartItem[];
+  totalItems: number;
+  totalPrice: number;
+  addItem: (product: IProduct, quantity?: number) => void;
+  removeItem: (productId: string) => void;
+  updateQuantity: (productId: string, quantity: number) => void;
+  clearCart: () => void;
+  isInCart: (productId: string) => boolean;
+  getItemQuantity: (productId: string) => number;
+}
+
+export interface IUseFavoritesReturn {
+  favoriteIds: string[];
+  toggleFavorite: (product: IProduct) => void;
+  addFavorite: (product: IProduct) => void;
+  removeFavorite: (productId: string) => void;
+  isFavorite: (productId: string) => boolean;
+  getFavorites: () => string[];
+}

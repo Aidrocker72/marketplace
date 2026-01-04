@@ -7,10 +7,10 @@ class CategoryService implements ICategoryService {
   private categoryApi: CategoryApi;
   private cache: Map<string, { data: any; timestamp: number }>;
 
- constructor(categoryApi: CategoryApi) {
+  constructor(categoryApi: CategoryApi) {
     this.categoryApi = categoryApi;
     this.cache = new Map();
- }
+  }
 
   private isCacheValid(timestamp: number): boolean {
     return Date.now() - timestamp < CACHE_CONFIG.CATEGORY_CACHE_TTL;
@@ -25,12 +25,11 @@ class CategoryService implements ICategoryService {
     }
 
     const response = await this.categoryApi.getAllCategories();
-    const categories = response.categories;
 
-    this.cache.set(cacheKey, { data: categories, timestamp: Date.now() });
+    this.cache.set(cacheKey, { data: response, timestamp: Date.now() });
 
-    return categories;
- }
+    return response;
+  }
 
   async getCategoryById(id: string): Promise<ICategory> {
     const cacheKey = `getCategoryById_${id}`;
@@ -44,7 +43,7 @@ class CategoryService implements ICategoryService {
     this.cache.set(cacheKey, { data: category, timestamp: Date.now() });
 
     return category;
- }
+  }
 }
 
 export default CategoryService;

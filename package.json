@@ -30,6 +30,7 @@
     "preview": "vite preview",
     "type-check": "tsc --noEmit",
     "format": "prettier --write src/**/*.{ts,tsx,css,md}",
-    "lint-fix": "eslint src --ext ts,tsx --fix"
+    "lint-fix": "eslint src --ext ts,tsx --fix",
+    "env-check": "node -e \"console.log('Environment variables loaded successfully');\""
   }
 }

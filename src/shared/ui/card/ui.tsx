@@ -12,15 +12,17 @@ export const Card: React.FC<CardProps> = ({
   children,
   className = '',
   variant = 'elevated',
-  onClick
+  onClick,
 }) => {
   const baseClass = 'mp-card';
   const classes = [
     baseClass,
     `${baseClass}--${variant}`,
     onClick && `${baseClass}--clickable`,
-    className
-  ].filter(Boolean).join(' ');
+    className,
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
     <div className={classes} onClick={onClick}>
@@ -42,7 +44,7 @@ export const CardHeader: React.FC<CardHeaderProps> = ({
   subtitle,
   avatar,
   action,
-  className = ''
+  className = '',
 }) => {
   const baseClass = 'mp-card__header';
   const classes = [baseClass, className].join(' ');
@@ -68,9 +70,9 @@ interface CardMediaProps {
 export const CardMedia: React.FC<CardMediaProps> = ({
   src,
   alt,
-  className = ''
+  className = '',
 }) => {
- const baseClass = 'mp-card__media';
+  const baseClass = 'mp-card__media';
   const classes = [baseClass, className].join(' ');
 
   return (
@@ -82,12 +84,12 @@ export const CardMedia: React.FC<CardMediaProps> = ({
 
 interface CardContentProps {
   children: React.ReactNode;
- className?: string;
+  className?: string;
 }
 
 export const CardContent: React.FC<CardContentProps> = ({
   children,
-  className = ''
+  className = '',
 }) => {
   const baseClass = 'mp-card__content';
   const classes = [baseClass, className].join(' ');
@@ -97,12 +99,12 @@ export const CardContent: React.FC<CardContentProps> = ({
 
 interface CardActionsProps {
   children: React.ReactNode;
- className?: string;
+  className?: string;
 }
 
 export const CardActions: React.FC<CardActionsProps> = ({
   children,
-  className = ''
+  className = '',
 }) => {
   const baseClass = 'mp-card__actions';
   const classes = [baseClass, className].join(' ');

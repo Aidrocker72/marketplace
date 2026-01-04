@@ -1,4 +1,4 @@
-import { useFavoritesStore } from '@app/store';
+import { useFavoritesStore } from '@process/favorites/lib/favorites-service';
 import { IProduct } from '@types';
 
 interface UseFavoritesReturn {
@@ -12,14 +12,16 @@ interface UseFavoritesReturn {
 }
 
 export const useFavorites = (): UseFavoritesReturn => {
-  const {
-    favoriteIds,
-    toggleFavorite: toggleFavoriteInStore,
-    addFavorite: addFavoriteInStore,
-    removeFavorite: removeFavoriteInStore,
-    isFavorite: isFavoriteInStore,
-    getFavorites: getFavoriteIds
-  } = useFavoritesStore();
+  const favoriteIds = useFavoritesStore(state => state.favoriteIds);
+  const toggleFavoriteInStore = useFavoritesStore(
+    state => state.toggleFavorite
+  );
+  const addFavoriteInStore = useFavoritesStore(state => state.addFavorite);
+  const removeFavoriteInStore = useFavoritesStore(
+    state => state.removeFavorite
+  );
+  const isFavoriteInStore = useFavoritesStore(state => state.isFavorite);
+  const getFavoriteIds = useFavoritesStore(state => state.getFavorites);
 
   const isFavorite = (productId: string) => {
     return isFavoriteInStore(productId);
@@ -27,7 +29,7 @@ export const useFavorites = (): UseFavoritesReturn => {
 
   const toggleFavorite = (product: IProduct) => {
     toggleFavoriteInStore(product.id);
- };
+  };
 
   const addFavorite = (product: IProduct) => {
     addFavoriteInStore(product.id);
@@ -35,10 +37,8 @@ export const useFavorites = (): UseFavoritesReturn => {
 
   const removeFavorite = (productId: string) => {
     removeFavoriteInStore(productId);
- };
+  };
 
-  // В реальном приложении здесь будет логика получения продуктов по ID
-  // Пока возвращаем пустой массив
   const favorites: IProduct[] = [];
 
   return {
@@ -48,6 +48,6 @@ export const useFavorites = (): UseFavoritesReturn => {
     toggleFavorite,
     addFavorite,
     removeFavorite,
-    getFavorites: getFavoriteIds
- };
+    getFavorites: getFavoriteIds,
+  };
 };

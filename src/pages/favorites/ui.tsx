@@ -1,24 +1,71 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Container, Card, CardContent, CardMedia, Button } from '@shared/ui';
 import { useFavorites } from '@shared/hooks';
 import { useCart } from '@shared/hooks';
 import { Link } from 'react-router-dom';
+import { useProducts } from '@shared/hooks';
+import { IProduct } from '@types';
 import './favorites.css';
 
 export const FavoritesPage: React.FC = () => {
-  const { 
-    favoriteIds, 
-    toggleFavorite, 
-    removeFavorite 
-  } = useFavorites();
-  
+  const { favoriteIds, toggleFavorite, removeFavorite } = useFavorites();
   const { addItem } = useCart();
 
-  // В реальном приложении здесь будет логика получения продуктов по ID избранных
-  // Пока отображаем пустую страницу или сообщение
-  const hasFavorites = favoriteIds.length > 0;
+  // Используем хук для получения продуктов по ID избранного
+  const { fetchProductsByIds } = useProducts();
+  const [favoriteProducts, setFavoriteProducts] = useState<IProduct[]>([]);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [error, setError] = useState<string | null>(null);
 
-  if (!hasFavorites) {
+  useEffect(() => {
+    if (favoriteIds.length > 0) {
+      const loadFavoriteProducts = async () => {
+        try {
+          setLoading(true);
+          setError(null);
+          const products = await fetchProductsByIds(favoriteIds);
+          setFavoriteProducts(products);
+        } catch (err) {
+          setError(
+            err instanceof Error
+              ? err.message
+              : 'Failed to load favorite products'
+          );
+        } finally {
+          setLoading(false);
+        }
+      };
+
+      loadFavoriteProducts();
+    } else {
+      setFavoriteProducts([]);
+      setLoading(false);
+    }
+  }, [favoriteIds, fetchProductsByIds]);
+
+  if (loading) {
+    return (
+      <Container>
+        <div className="favorites-page">
+          <h1 className="favorites-page__title">Избранные товары</h1>
+          <p>Загрузка избранных товаров...</p>
+        </div>
+      </Container>
+    );
+  }
+
+  if (error) {
+    return (
+      <Container>
+        <div className="favorites-page">
+          <h1 className="favorites-page__title">Избранные товары</h1>
+          <p>Ошибка загрузки избранных товаров: {error}</p>
+        </div>
+      </Container>
+    );
+  }
+
+  if (favoriteProducts.length === 0) {
     return (
       <Container>
         <div className="favorites-page">
@@ -26,7 +73,9 @@ export const FavoritesPage: React.FC = () => {
           <div className="favorites-page__empty">
             <p>У вас пока нет избранных товаров</p>
             <Button variant="primary" size="large">
-              <Link to="/" className="favorites-page__link">Перейти к покупкам</Link>
+              <Link to="/" className="favorites-page__link">
+                Перейти к покупкам
+              </Link>
             </Button>
           </div>
         </div>
@@ -37,39 +86,57 @@ export const FavoritesPage: React.FC = () => {
   return (
     <Container>
       <div className="favorites-page">
-        <h1 className="favorites-page__title">Избранные товары ({favoriteIds.length})</h1>
-        
+        <h1 className="favorites-page__title">
+          Избранные товары ({favoriteProducts.length})
+        </h1>
+
         <div className="favorites-page__items">
-          {favoriteIds.map((productId) => (
-            <Card key={productId} className="favorites-page__item-card">
+          {favoriteProducts.map(product => (
+            <Card key={product.id} className="favorites-page__item-card">
+              <Link
+                to={`/product/${product.id}`}
+                className="favorites-page__item-image-link"
+              >
+                <CardMedia
+                  src={product.image}
+                  alt={product.title}
+                  className="favorites-page__item-image"
+                />
+              </Link>
+
               <CardContent className="favorites-page__item-content">
-                <div className="favorites-page__item-image">
-                  {/* В реальном приложении здесь будет изображение товара */}
-                  <div className="favorites-page__image-placeholder">Изображение</div>
-                </div>
-                
                 <div className="favorites-page__item-details">
-                  <h3 className="favorites-page__item-title">Название товара {productId}</h3>
-                  <p className="favorites-page__item-price">$99.99</p>
+                  <Link
+                    to={`/product/${product.id}`}
+                    className="favorites-page__item-title-link"
+                  >
+                    <h3 className="favorites-page__item-title">
+                      {product.title}
+                    </h3>
+                  </Link>
+                  <p className="favorites-page__item-price">${product.price}</p>
                 </div>
-                
+
                 <div className="favorites-page__item-actions">
-                  <Button 
-                    variant="primary" 
+                  <Button
+                    variant="primary"
                     size="small"
-                    onClick={() => {
-                      // В реальном приложении здесь будет добавление в корзину
-                      console.log('Добавить в корзину');
+                    onClick={e => {
+                      e.preventDefault();
+                      addItem(product);
                     }}
                     className="favorites-page__add-to-cart"
                   >
                     В корзину
                   </Button>
-                  
-                  <Button 
-                    variant="danger" 
+
+                  <Button
+                    variant="danger"
                     size="small"
-                    onClick={() => removeFavorite(productId)}
+                    onClick={e => {
+                      e.preventDefault();
+                      removeFavorite(product.id);
+                    }}
                     className="favorites-page__remove-favorite"
                   >
                     Убрать из избранного

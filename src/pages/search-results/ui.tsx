@@ -1,13 +1,32 @@
-import React, { useState } from 'react';
-import { Container, Card, CardContent, CardMedia, Button, Input } from '@shared/ui';
+import React, { useState, useEffect } from 'react';
+import {
+  Container,
+  Card,
+  CardContent,
+  CardMedia,
+  Button,
+  Input,
+} from '@shared/ui';
 import { useProducts } from '@shared/hooks';
+import { useSearchParams } from 'react-router-dom';
 import './search-results.css';
+import { ProductCard } from '@feature/product-card';
 
 export const SearchResultsPage: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
+  const [searchParams, setSearchParams] = useSearchParams();
   const { products, loading, error, fetchProducts } = useProducts();
 
+  useEffect(() => {
+    const query = searchParams.get('q') || '';
+    setSearchQuery(query);
+    if (query) {
+      fetchProducts({ q: query });
+    }
+  }, [searchParams, fetchProducts]);
+
   const handleSearch = () => {
+    setSearchParams({ q: searchQuery });
     fetchProducts({ q: searchQuery });
   };
 
@@ -20,9 +39,7 @@ export const SearchResultsPage: React.FC = () => {
   if (loading) {
     return (
       <Container>
-        <div className="search-results-page__loading">
-          Поиск товаров...
-        </div>
+        <div className="search-results-page__loading">Поиск товаров...</div>
       </Container>
     );
   }
@@ -31,11 +48,11 @@ export const SearchResultsPage: React.FC = () => {
     <Container>
       <div className="search-results-page">
         <h1 className="search-results-page__title">Результаты поиска</h1>
-        
+
         <div className="search-results-page__search-bar">
           <Input
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={e => setSearchQuery(e.target.value)}
             onKeyPress={handleKeyPress}
             placeholder="Поиск товаров..."
             fullWidth
@@ -44,34 +61,16 @@ export const SearchResultsPage: React.FC = () => {
             Найти
           </Button>
         </div>
-        
+
         {error && (
-          <div className="search-results-page__error">
-            Ошибка: {error}
-          </div>
+          <div className="search-results-page__error">Ошибка: {error}</div>
         )}
-        
+
         <div className="search-results-page__results">
           {products.length > 0 ? (
             <div className="search-results-page__products">
-              {products.map((product) => (
-                <Card key={product.id} className="search-results-page__product-card">
-                  <CardMedia
-                    src={product.image}
-                    alt={product.title}
-                    className="search-results-page__product-image"
-                  />
-                  <CardContent className="search-results-page__product-content">
-                    <h3 className="search-results-page__product-title">{product.title}</h3>
-                    <div className="search-results-page__product-price">${product.price}</div>
-                    <div className="search-results-page__product-rating">
-                      Рейтинг: {product.rating?.rate} ({product.rating?.count} отзывов)
-                    </div>
-                    <Button variant="primary" size="small" className="search-results-page__add-to-cart">
-                      В корзину
-                    </Button>
-                  </CardContent>
-                </Card>
+              {products.map(product => (
+                <ProductCard key={product.id} product={product} />
               ))}
             </div>
           ) : (

@@ -1,16 +1,17 @@
 import React from 'react';
 import { Container, Card, CardContent, Button } from '@shared/ui';
 import { useCart } from '@shared/hooks';
+import { Link } from 'react-router-dom';
 import './cart.css';
 
 export const CartPage: React.FC = () => {
-  const { 
-    items, 
-    totalItems, 
-    totalPrice, 
-    updateQuantity, 
+  const {
+    items,
+    totalItems,
+    totalPrice,
+    updateQuantity,
     removeItem,
-    clearCart 
+    clearCart,
   } = useCart();
 
   if (items.length === 0) {
@@ -21,9 +22,11 @@ export const CartPage: React.FC = () => {
           <p className="cart-page__empty-text">
             Добавьте товары в корзину, чтобы увидеть их здесь
           </p>
-          <Button variant="primary" size="large">
-            Перейти к покупкам
-          </Button>
+          <Link to="/">
+            <Button variant="primary" size="large">
+              Перейти к покупкам
+            </Button>
+          </Link>
         </div>
       </Container>
     );
@@ -32,46 +35,57 @@ export const CartPage: React.FC = () => {
   return (
     <Container>
       <div className="cart-page">
-        <h1 className="cart-page__title">Корзина ({totalItems} {totalItems === 1 ? 'товар' : totalItems < 5 ? 'товара' : 'товаров'})</h1>
-        
+        <h1 className="cart-page__title">
+          Корзина ({totalItems}{' '}
+          {totalItems === 1 ? 'товар' : totalItems < 5 ? 'товара' : 'товаров'})
+        </h1>
+
         <div className="cart-page__items">
-          {items.map((item) => (
+          {items.map(item => (
             <Card key={item.product.id} className="cart-page__item-card">
               <CardContent className="cart-page__item-content">
-                <div className="cart-page__item-image">
-                  <img src={item.product.image} alt={item.product.title} />
-                </div>
-                
+                <Link to={`/product/${item.product.id}`} className="cart-page__item-image-link">
+                  <div className="cart-page__item-image">
+                    <img src={item.product.image} alt={item.product.title} />
+                  </div>
+                </Link>
+
                 <div className="cart-page__item-details">
-                  <h3 className="cart-page__item-title">{item.product.title}</h3>
+                  <h3 className="cart-page__item-title">
+                    {item.product.title}
+                  </h3>
                   <p className="cart-page__item-price">${item.product.price}</p>
                 </div>
-                
+
                 <div className="cart-page__item-quantity">
-                  <Button 
-                    variant="secondary" 
+                  <Button
+                    variant="secondary"
                     size="small"
-                    onClick={() => updateQuantity(item.product.id, item.quantity - 1)}
+                    onClick={() =>
+                      updateQuantity(item.product.id, item.quantity - 1)
+                    }
                     disabled={item.quantity <= 1}
                   >
                     -
                   </Button>
                   <span className="cart-page__quantity">{item.quantity}</span>
-                  <Button 
-                    variant="secondary" 
+                  <Button
+                    variant="secondary"
                     size="small"
-                    onClick={() => updateQuantity(item.product.id, item.quantity + 1)}
+                    onClick={() =>
+                      updateQuantity(item.product.id, item.quantity + 1)
+                    }
                   >
                     +
                   </Button>
                 </div>
-                
+
                 <div className="cart-page__item-total">
                   ${(item.product.price * item.quantity).toFixed(2)}
                 </div>
-                
-                <Button 
-                  variant="danger" 
+
+                <Button
+                  variant="danger"
                   size="small"
                   onClick={() => removeItem(item.product.id)}
                   className="cart-page__remove-btn"
@@ -82,7 +96,7 @@ export const CartPage: React.FC = () => {
             </Card>
           ))}
         </div>
-        
+
         <div className="cart-page__summary">
           <div className="cart-page__summary-item">
             <span>Всего товаров:</span>
@@ -90,21 +104,23 @@ export const CartPage: React.FC = () => {
           </div>
           <div className="cart-page__summary-item">
             <span>Общая стоимость:</span>
-            <span className="cart-page__total-price">${totalPrice.toFixed(2)}</span>
+            <span className="cart-page__total-price">
+              ${totalPrice.toFixed(2)}
+            </span>
           </div>
         </div>
-        
+
         <div className="cart-page__actions">
-          <Button 
-            variant="secondary" 
+          <Button
+            variant="secondary"
             size="large"
             onClick={clearCart}
             className="cart-page__clear-btn"
           >
             Очистить корзину
           </Button>
-          <Button 
-            variant="success" 
+          <Button
+            variant="success"
             size="large"
             className="cart-page__checkout-btn"
           >

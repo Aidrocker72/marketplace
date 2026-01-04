@@ -16,6 +16,7 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
     "baseUrl": ".",
+    "ignoreDeprecations": "6.0",
     "paths": {
       "@/*": ["src/*"],
       "@app/*": ["src/app/*"],
@@ -28,6 +29,6 @@
       "@types": ["src/types"]
     }
   },
-  "include": ["src"],
+  "include": ["src", "src/types/**/*.ts"],
   "references": [{ "path": "./tsconfig.node.json" }]
 }

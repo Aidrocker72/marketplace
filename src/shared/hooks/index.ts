@@ -1,6 +1,8 @@
 // Главный файл для экспорта кастомных хуков
 
-export { useProducts } from './use-products';
-export { useCart } from './use-cart';
-export { useFavorites } from './use-favorites';
-export { useCategories } from './use-categories';
+import { useProducts } from './use-products';
+import { useCart } from './use-cart';
+import { useFavorites } from './use-favorites';
+import { useCategories } from './use-categories';
+
+export { useProducts, useCart, useFavorites, useCategories };
