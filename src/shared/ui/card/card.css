@@ -5,6 +5,7 @@
   overflow: hidden;
   transition: box-shadow 0.2s ease;
   font-family: inherit;
+  padding: 10px;
 }
 
 .mp-card--outlined {
@@ -42,14 +43,14 @@
 .mp-card__header__title {
   margin: 0 0 4px 0;
   font-size: 18px;
- font-weight: 500;
+  font-weight: 500;
   color: #212529;
 }
 
 .mp-card__header__subtitle {
   margin: 0;
- font-size: 14px;
- color: #6c757d;
+  font-size: 14px;
+  color: #6c757d;
 }
 
 .mp-card__header__action {

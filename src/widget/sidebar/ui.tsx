@@ -1,15 +1,13 @@
 import React from 'react';
-import { Container, Card } from '@shared/ui';
+import { Card } from '@shared/ui';
 import { useCategories } from '@shared/hooks';
 import { useCart } from '@shared/hooks';
 import { Link } from 'react-router-dom';
 import './sidebar.css';
 
 export const Sidebar: React.FC = () => {
-  const { categories, loading, error, fetchCategories } = useCategories();
+  const { categories, loading, error } = useCategories();
   const { totalItems } = useCart();
-
-  console.log(totalItems);
 
   return (
     <aside className="sidebar">
