@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from 'react';
-import { Container, Card, CardContent, CardMedia, Button } from '@shared/ui';
+import React, { useState } from 'react';
+import { Container, Button } from '@shared/ui';
 import { useProducts, useCategories } from '@shared/hooks';
-import { useParams, useSearchParams, Link } from 'react-router-dom';
+import { useParams, useSearchParams, NavLink } from 'react-router-dom';
 import './category.css';
 import { ProductCard } from '@feature/product-card';
 
@@ -59,17 +59,8 @@ export const CategoryPage: React.FC = () => {
     });
   };
 
-  const {
-    categories,
-    loading: categoriesLoading,
-    fetchCategories,
-  } = useCategories();
+  const { categories, loading: categoriesLoading } = useCategories();
   const category = categories.find(cat => cat.id === id);
-
-  // Обновляем фильтры при изменении категории
-  useEffect(() => {
-    updateFilters({ category: id });
-  }, [id]); // Убираем updateFilters из зависимостей, чтобы избежать бесконечного цикла
 
   if (loading) {
     return (
@@ -110,11 +101,11 @@ export const CategoryPage: React.FC = () => {
                 .filter(cat => cat.id !== id)
                 .slice(0, 5)
                 .map(cat => (
-                  <Link key={cat.id} to={`/category/${cat.id}`}>
+                  <NavLink key={cat.id} to={`/category/${cat.id}`}>
                     <Button variant="secondary" size="small">
                       {cat.name}
                     </Button>
-                  </Link>
+                  </NavLink>
                 ))}
             </div>
           </div>

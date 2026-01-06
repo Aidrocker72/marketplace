@@ -1,14 +1,4 @@
-// DTO (Data Transfer Objects) для API слоя
-
 import { IProduct, ICategory, IReview, IFilterOptions } from '@types';
-
-// DTO для продуктов
-export interface IProductListResponse {
-  products: IProduct[];
-  total: number;
-  skip: number;
-  limit: number;
-}
 
 export interface IProductRequest {
   title: string;
@@ -56,17 +46,11 @@ export interface ICartRequest {
   items: ICartItemRequest[];
 }
 
-// DTO для избранного
-export interface IFavoriteRequest {
-  productId: string;
-}
-
-// DTO для отзывов
 export interface IReviewRequest {
   productId: string;
   userId: string;
- userName: string;
- rating: number;
+  userName: string;
+  rating: number;
   comment: string;
 }
 

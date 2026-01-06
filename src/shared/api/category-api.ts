@@ -1,6 +1,5 @@
 import HttpClient from './http-client';
 import { ICategory } from '@types';
-import { ICategoryListResponse } from './dto';
 import { API_ENDPOINTS } from '@shared/lib/constants';
 import { MockApi } from './mock-api';
 
@@ -13,17 +12,14 @@ class CategoryApi {
     this.httpClient = httpClient;
     this.mockApi = new MockApi();
 
-    // Проверяем переменную окружения для принудительного использования мок-данных
     if (import.meta.env.VITE_USE_MOCK_DATA === 'true') {
       this.useMock = true;
     } else {
-      // Проверяем доступность API и решаем, использовать ли mock
       this.checkApiAvailability().catch(console.error);
     }
   }
 
   private async checkApiAvailability() {
-    // Если уже установлено использование мок-данных, пропускаем проверку
     if (this.useMock) return;
 
     try {

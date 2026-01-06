@@ -1,7 +1,7 @@
 import React from 'react';
 import { Container, Card, CardContent, Button } from '@shared/ui';
 import { useCategories } from '@shared/hooks';
-import { Link } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import './categories.css';
 
 export const CategoriesPage: React.FC = () => {
@@ -32,7 +32,7 @@ export const CategoriesPage: React.FC = () => {
           {categories.map(category => (
             <Card key={category.id} className="categories-page__category-card">
               <CardContent className="categories-page__category-content">
-                <Link
+                <NavLink
                   to={`/category/${category.id}`}
                   className="categories-page__category-link"
                 >
@@ -45,7 +45,7 @@ export const CategoriesPage: React.FC = () => {
                   <p className="categories-page__category-count">
                     Товаров: {category.productCount || 'N/A'}
                   </p>
-                </Link>
+                </NavLink>
               </CardContent>
             </Card>
           ))}

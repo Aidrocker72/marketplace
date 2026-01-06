@@ -2,7 +2,7 @@ import React from 'react';
 import { Card } from '@shared/ui';
 import { useCategories } from '@shared/hooks';
 import { useCart } from '@shared/hooks';
-import { Link } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import './sidebar.css';
 
 export const Sidebar: React.FC = () => {
@@ -22,9 +22,12 @@ export const Sidebar: React.FC = () => {
           <ul className="sidebar__list">
             {categories.map(category => (
               <li key={category.id} className="sidebar__item">
-                <Link to={`/category/${category.id}`} className="sidebar__link">
+                <NavLink
+                  to={`/category/${category.id}`}
+                  className="sidebar__link"
+                >
                   {category.name}
-                </Link>
+                </NavLink>
               </li>
             ))}
           </ul>
@@ -39,9 +42,9 @@ export const Sidebar: React.FC = () => {
           <p>Товаров: {totalItems}</p>
           <p>Сумма: ${useCart().totalPrice.toFixed(2)}</p>
         </div>
-        <Link to="/cart" className="sidebar__cart-link">
+        <NavLink to="/cart" className="sidebar__cart-link">
           Перейти в корзину
-        </Link>
+        </NavLink>
       </Card>
     </aside>
   );

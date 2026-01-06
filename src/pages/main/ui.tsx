@@ -1,17 +1,9 @@
 import React from 'react';
-import {
-  Container,
-  Card,
-  CardContent,
-  CardMedia,
-  CardHeader,
-  Button,
-} from '@shared/ui';
+import { Container, Button } from '@shared/ui';
 import { useProducts } from '@shared/hooks';
 import './main.css';
-import { useCart } from '@shared/hooks';
-import { useFavorites } from '@shared/hooks';
-import { Link } from 'react-router-dom';
+
+import { NavLink } from 'react-router-dom';
 import { Sidebar } from '@widget/sidebar';
 import { ProductCard } from '@feature/product-card';
 
@@ -21,7 +13,6 @@ export const MainPage: React.FC = () => {
   });
 
   // Эти хуки теперь используются в ProductCard
-
 
   if (loading) {
     return (
@@ -73,11 +64,11 @@ export const MainPage: React.FC = () => {
             </section>
 
             <div className="main-page__footer">
-              <Link to="/products">
+              <NavLink to="/products">
                 <Button variant="primary" size="large">
                   Перейти к каталогу товаров
                 </Button>
-              </Link>
+              </NavLink>
             </div>
           </div>
         </div>

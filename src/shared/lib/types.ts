@@ -1,29 +1,10 @@
-// Общие типы и интерфейсы для приложения
-
 import {
   IProduct,
   ICategory,
-  IUser,
   IReview,
   IFilterOptions,
   ICartItem,
 } from '@types';
-
-// Интерфейсы для сервисов
-export interface IProductService {
-  getAllProducts(
-    options?: IFilterOptions
-  ): Promise<{ products: IProduct[]; total: number }>;
-  getProductById(id: string): Promise<IProduct>;
-  getProductsByCategory(
-    categoryId: string,
-    options?: IFilterOptions
-  ): Promise<{ products: IProduct[]; total: number }>;
-  searchProducts(
-    query: string,
-    options?: IFilterOptions
-  ): Promise<{ products: IProduct[]; total: number }>;
-}
 
 export interface ICategoryService {
   getAllCategories(): Promise<ICategory[]>;
@@ -53,7 +34,6 @@ export interface IReviewService {
   deleteReview(reviewId: string): Promise<void>;
 }
 
-// Общие типы для HTTP клиента
 export interface IHttpClient {
   get<T>(url: string, options?: RequestInit): Promise<T>;
   post<T>(url: string, data?: any, options?: RequestInit): Promise<T>;
@@ -61,17 +41,12 @@ export interface IHttpClient {
   delete<T>(url: string, options?: RequestInit): Promise<T>;
 }
 
-// Типы для конфигурации
 export interface IAppConfig {
   apiUrl: string;
   defaultPageSize: number;
   useMockData?: boolean;
 }
 
-// Типы для фильтров
-// IFilterOptions уже определен в @types
-
-// Типы для пагинации
 export interface IPagination {
   page: number;
   limit: number;
@@ -79,7 +54,6 @@ export interface IPagination {
   totalPages: number;
 }
 
-// Типы для ответов API
 export interface IApiResponse<T> {
   data: T;
   pagination?: IPagination;
@@ -87,7 +61,6 @@ export interface IApiResponse<T> {
   message?: string;
 }
 
-// Типы для состояния корзины
 export interface ICartState {
   items: ICartItem[];
   totalItems: number;
@@ -100,7 +73,6 @@ export interface ICartState {
   getTotalPrice: () => number;
 }
 
-// Типы для состояния избранного
 export interface IFavoritesState {
   favoriteIds: string[];
   toggleFavorite: (productId: string) => void;
@@ -110,7 +82,6 @@ export interface IFavoritesState {
   getFavorites: () => string[];
 }
 
-// Типы для хуков
 export interface IUseProductsReturn {
   products: IProduct[];
   loading: boolean;
@@ -123,6 +94,7 @@ export interface IUseProductsReturn {
   updateFilters: (newFilters: IFilterOptions) => void;
   updatePage: (newPage: number) => void;
   refetch: () => Promise<void>;
+  fetchProductsByIds: (ids: string[]) => Promise<IProduct[]>;
 }
 
 export interface IUseCartReturn {

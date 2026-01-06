@@ -1,7 +1,7 @@
 import React from 'react';
 import { Container, Card, CardContent, Button } from '@shared/ui';
 import { useCart } from '@shared/hooks';
-import { Link } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import './cart.css';
 
 export const CartPage: React.FC = () => {
@@ -22,11 +22,11 @@ export const CartPage: React.FC = () => {
           <p className="cart-page__empty-text">
             Добавьте товары в корзину, чтобы увидеть их здесь
           </p>
-          <Link to="/">
+          <NavLink to="/">
             <Button variant="primary" size="large">
               Перейти к покупкам
             </Button>
-          </Link>
+          </NavLink>
         </div>
       </Container>
     );
@@ -44,11 +44,14 @@ export const CartPage: React.FC = () => {
           {items.map(item => (
             <Card key={item.product.id} className="cart-page__item-card">
               <CardContent className="cart-page__item-content">
-                <Link to={`/product/${item.product.id}`} className="cart-page__item-image-link">
+                <NavLink
+                  to={`/product/${item.product.id}`}
+                  className="cart-page__item-image-link"
+                >
                   <div className="cart-page__item-image">
                     <img src={item.product.image} alt={item.product.title} />
                   </div>
-                </Link>
+                </NavLink>
 
                 <div className="cart-page__item-details">
                   <h3 className="cart-page__item-title">

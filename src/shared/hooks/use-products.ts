@@ -1,6 +1,8 @@
 import { useState, useEffect, useCallback } from 'react';
 import { productService } from '@shared/lib/services';
 import { IProduct, IFilterOptions } from '@types';
+import { MockApi } from '../api/mock-api';
+import { IUseProductsReturn } from '../lib/types';
 
 interface UseProductsOptions {
   initialFilters?: IFilterOptions & { q?: string };
@@ -8,28 +10,9 @@ interface UseProductsOptions {
   initialLimit?: number;
 }
 
-interface UseProductsReturn {
-  products: IProduct[];
-  loading: boolean;
-  error: string | null;
-  total: number;
-  page: number;
-  limit: number;
-  filters: IFilterOptions & { q?: string };
-  fetchProducts: (
-    filters?: IFilterOptions & { q?: string },
-    page?: number,
-    limit?: number
-  ) => Promise<void>;
-  fetchProductsByIds: (ids: string[]) => Promise<IProduct[]>;
-  updateFilters: (newFilters: IFilterOptions & { q?: string }) => void;
-  updatePage: (newPage: number) => void;
-  refetch: () => Promise<void>;
-}
-
 export const useProducts = (
   options: UseProductsOptions = {}
-): UseProductsReturn => {
+): IUseProductsReturn => {
   const { initialFilters = {}, initialPage = 1, initialLimit = 12 } = options;
 
   const [products, setProducts] = useState<IProduct[]>([]);
@@ -42,6 +25,9 @@ export const useProducts = (
     initialFilters
   );
 
+  const mockApi = new MockApi();
+  const useMock = import.meta.env.VITE_USE_MOCK_DATA === 'true';
+
   const fetchProducts = useCallback(
     async (
       filterOptions?: IFilterOptions & { q?: string },
@@ -53,20 +39,29 @@ export const useProducts = (
         setError(null);
 
         const appliedFilters = filterOptions || filters;
-        console.log(appliedFilters);
-        // Разделяем фильтры и параметр поиска
         const { q, ...otherFilters } = appliedFilters;
 
         let response;
-        if (q) {
-          // Выполняем поиск
+        if (q && !useMock) {
           response = await productService.searchProducts(q, {
             ...otherFilters,
             page: pageParam,
             limit: limitParam,
           });
+        }
+
+        if (q || useMock) {
+          const data = await mockApi.getAllProducts(
+            limitParam,
+            pageParam,
+            otherFilters
+          );
+
+          response = {
+            products: data.products,
+            total: data.total,
+          };
         } else {
-          // Получаем обычные продукты
           response = await productService.getAllProducts({
             ...otherFilters,
             page: pageParam,
@@ -90,12 +85,12 @@ export const useProducts = (
       }
     },
     [page, limit, filters]
-  ); // зависимости только те, которые не изменяются внутри функции
+  );
 
   const updateFilters = useCallback(
     (newFilters: IFilterOptions & { q?: string }) => {
       setFilters(prev => ({ ...prev, ...newFilters }));
-      setPage(1); // Сброс на первую страницу при изменении фильтров
+      setPage(1);
     },
     []
   );
@@ -114,8 +109,18 @@ export const useProducts = (
         setLoading(true);
         setError(null);
 
-        // Получаем все продукты и фильтруем по ID
-        // Используем уникальный вызов без фильтров, чтобы избежать проблем с кэшированием
+        if (useMock) {
+          const allProductsResponseMock = await mockApi.getAllProducts(
+            1000,
+            1,
+            filters
+          );
+
+          return allProductsResponseMock.products.filter(product =>
+            ids.includes(product.id)
+          );
+        }
+
         const allProductsResponse = await productService.getAllProducts({
           page: 1,
           limit: 1000,

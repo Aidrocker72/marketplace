@@ -1,7 +1,7 @@
 import React from 'react';
 import { Card, CardContent, CardMedia, CardHeader, Button } from '@shared/ui';
 import { IProduct } from '@types';
-import { Link } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import { useCart } from '@shared/hooks';
 import { useFavorites } from '@shared/hooks';
 import { useCartStore } from '@process/cart/lib/cart-service';
@@ -38,7 +38,7 @@ const ProductCardWrapper: React.FC<{ product: IProduct }> = ({ product }) => {
   };
 
   return (
-    <Link to={`/product/${product.id}`} className="product-card__link">
+    <NavLink to={`/product/${product.id}`} className="product-card__link">
       <Card className="product-card">
         <CardMedia
           src={product.image}
@@ -69,7 +69,7 @@ const ProductCardWrapper: React.FC<{ product: IProduct }> = ({ product }) => {
           </Button>
         </div>
       </Card>
-    </Link>
+    </NavLink>
   );
 };
 

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Container, Card, CardContent, CardMedia, Button } from '@shared/ui';
 import { useFavorites } from '@shared/hooks';
 import { useCart } from '@shared/hooks';
-import { Link } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import { useProducts } from '@shared/hooks';
 import { IProduct } from '@types';
 import './favorites.css';
@@ -73,9 +73,9 @@ export const FavoritesPage: React.FC = () => {
           <div className="favorites-page__empty">
             <p>У вас пока нет избранных товаров</p>
             <Button variant="primary" size="large">
-              <Link to="/" className="favorites-page__link">
+              <NavLink to="/" className="favorites-page__link">
                 Перейти к покупкам
-              </Link>
+              </NavLink>
             </Button>
           </div>
         </div>
@@ -93,7 +93,7 @@ export const FavoritesPage: React.FC = () => {
         <div className="favorites-page__items">
           {favoriteProducts.map(product => (
             <Card key={product.id} className="favorites-page__item-card">
-              <Link
+              <NavLink
                 to={`/product/${product.id}`}
                 className="favorites-page__item-image-link"
               >
@@ -102,18 +102,18 @@ export const FavoritesPage: React.FC = () => {
                   alt={product.title}
                   className="favorites-page__item-image"
                 />
-              </Link>
+              </NavLink>
 
               <CardContent className="favorites-page__item-content">
                 <div className="favorites-page__item-details">
-                  <Link
+                  <NavLink
                     to={`/product/${product.id}`}
                     className="favorites-page__item-title-link"
                   >
                     <h3 className="favorites-page__item-title">
                       {product.title}
                     </h3>
-                  </Link>
+                  </NavLink>
                   <p className="favorites-page__item-price">${product.price}</p>
                 </div>
 
